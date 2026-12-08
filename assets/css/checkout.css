@@ -1,0 +1,976 @@
+/*
+ * MentalCart - step checkout and thank-you page.
+ *
+ * Styles WooCommerce's standard checkout form. Everything is scoped under
+ * body.mcart-co so the store's theme stylesheet (still loaded, for the
+ * gateways' sake) cannot win, and every colour is a variable.
+ */
+
+body.mcart-co {
+	--mc-accent: #16161a;
+	--mc-accent-text: #ffffff;
+	--mc-surface: #ffffff;
+	--mc-canvas: #f4f4f6;
+	--mc-text: #16161a;
+	--mc-muted: #6e6e78;
+	--mc-line: #e3e3e8;
+	--mc-soft: #ececf0;
+	--mc-field: #ffffff;
+	--mc-save: #0f7b3e;
+	--mc-on-save: #ffffff;
+	--mc-total: #16161a;
+	--mc-total-text: #ffffff;
+	--mc-bad: #c62828;
+	--mc-bad-soft: #fdecec;
+	--mc-radius: 14px;
+
+	color-scheme: light;
+
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--mc-canvas);
+	color: var(--mc-text);
+	font-size: 15px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+body.mcart-co.mcart-co--dark {
+	--mc-accent: #f2f2f4;
+	--mc-accent-text: #121215;
+	--mc-surface: #1b1b20;
+	--mc-canvas: #121215;
+	--mc-text: #f2f2f4;
+	--mc-muted: #a1a1ab;
+	--mc-line: #2f2f37;
+	--mc-soft: #26262d;
+	--mc-field: #1b1b20;
+	--mc-save: #5fd68f;
+	--mc-on-save: #0b2a17;
+	--mc-total: #2a2a33;
+	--mc-total-text: #f2f2f4;
+	--mc-bad: #ff8a80;
+	--mc-bad-soft: #3a1f1f;
+
+	color-scheme: dark;
+}
+
+/* MentalCart's own purple, the default. "Black" keeps the neutral sets above. */
+body.mcart-co.mcart-co--violet {
+	--mc-accent: #5b3df5;
+	--mc-accent-text: #ffffff;
+	--mc-text: #0e1120;
+	--mc-total: #0e1120;
+	--mc-soft: #f1eeff;
+	--mc-canvas: #f6f6fa;
+}
+body.mcart-co.mcart-co--dark.mcart-co--violet {
+	--mc-accent: #7458ff;
+	--mc-accent-text: #ffffff;
+	--mc-text: #f2f2f4;
+	--mc-total: #2a2a33;
+	--mc-soft: #26262d;
+	--mc-canvas: #121215;
+}
+
+body.mcart-co *,
+body.mcart-co *::before,
+body.mcart-co *::after { box-sizing: border-box; }
+
+body.mcart-co svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	flex: none;
+}
+
+body.mcart-co a { color: inherit; }
+body.mcart-co :focus-visible { outline: 2px solid var(--mc-accent); outline-offset: 2px; }
+body.mcart-co .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}
+
+body.mcart-co .mcart-co-wrap {
+	width: 100%;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+body.mcart-co .mcart-co-col { max-width: 680px; }
+
+/* ---- Header and footer ---- */
+
+body.mcart-co .mcart-co-head { background: var(--mc-surface); border-bottom: 1px solid var(--mc-line); }
+body.mcart-co .mcart-co-head .mcart-co-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	max-width: 680px;
+	min-height: 60px;
+}
+body.mcart-co.mcart-ty-page .mcart-co-head .mcart-co-wrap { max-width: 680px; }
+body.mcart-co .mcart-co-brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--mc-text); }
+body.mcart-co .mcart-co-logo { display: block; width: auto; max-width: 180px; height: auto; max-height: 36px; }
+body.mcart-co .mcart-co-name { font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+body.mcart-co .mcart-co-secure { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--mc-muted); }
+body.mcart-co .mcart-co-secure svg { width: 15px; height: 15px; }
+
+body.mcart-co .mcart-co-foot {
+	margin-top: auto;
+	padding: 22px 0 calc(22px + env(safe-area-inset-bottom, 0px));
+	font-size: 12.5px;
+	color: var(--mc-muted);
+	background: var(--mc-surface);
+	border-top: 1px solid var(--mc-line);
+}
+body.mcart-co .mcart-co-foot .mcart-co-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; max-width: 680px; }
+body.mcart-co .mcart-co-links { display: flex; flex-wrap: wrap; gap: 8px; }
+body.mcart-co .mcart-co-links a { text-decoration: none; }
+body.mcart-co .mcart-co-links a:hover { text-decoration: underline; color: var(--mc-text); }
+
+body.mcart-co .mcart-co-main { padding: 20px 0 50px; }
+@media (min-width: 768px) { body.mcart-co .mcart-co-main { padding: 32px 0 64px; } }
+
+/* ---- Order summary bar ---- */
+
+body.mcart-co .mcart-co-sum {
+	margin: 0 0 12px;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+	overflow: hidden;
+}
+body.mcart-co .mcart-co-sum-bar {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 58px;
+	padding: 8px 16px 8px 10px;
+	cursor: pointer;
+	color: var(--mc-text);
+}
+body.mcart-co .mcart-co-sum-icon {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 999px;
+	background: var(--mc-accent);
+	color: var(--mc-accent-text);
+	flex: none;
+}
+body.mcart-co .mcart-co-sum-icon svg { width: 18px; height: 18px; }
+body.mcart-co .mcart-co-sum-count {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: var(--mc-surface);
+	color: var(--mc-text);
+	box-shadow: 0 0 0 1.5px var(--mc-accent);
+	font-size: 10.5px;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+}
+body.mcart-co .mcart-co-sum-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; }
+body.mcart-co .mcart-co-chev { width: 16px; height: 16px; padding: 2px; border-radius: 999px; background: var(--mc-soft); transition: transform .2s ease; }
+body.mcart-co .mcart-co-sum.is-open .mcart-co-chev { transform: rotate(180deg); }
+body.mcart-co .mcart-co-bar-hide,
+body.mcart-co .mcart-co-sum.is-open .mcart-co-bar-show { display: none; }
+body.mcart-co .mcart-co-sum.is-open .mcart-co-bar-hide { display: inline; }
+body.mcart-co .mcart-co-bar-total { margin-left: auto; font-weight: 700; font-size: 16px; white-space: nowrap; }
+body.mcart-co .mcart-co-bar-total small { display: none; }
+
+body.mcart-co .mcart-co-sum-box { margin: 0 16px; padding: 14px 0 16px; border-top: 1px solid var(--mc-line); }
+body.mcart-co .mcart-co-sum-box[hidden] { display: none; }
+body.mcart-co .mcart-co-locked {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	background: var(--mc-soft);
+	color: var(--mc-muted);
+	font-size: 13px;
+}
+body.mcart-co .mcart-co-locked svg { width: 14px; height: 14px; }
+body.mcart-co.mcart-past-1 .mcart-co-locked { display: flex; }
+body.mcart-co.mcart-past-1 .mcart-co-edit,
+body.mcart-co.mcart-past-1 .mcart-co-remove { display: none; }
+
+body.mcart-co .mcart-co-items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+body.mcart-co .mcart-co-item { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; list-style: none; transition: opacity .2s ease; }
+body.mcart-co .mcart-co-item.is-busy,
+body.mcart-co .mcart-co-item.is-gone { opacity: .45; pointer-events: none; }
+body.mcart-co .mcart-co-thumb {
+	position: relative;
+	flex: none;
+	width: 56px;
+	height: 56px;
+	border-radius: 10px;
+	background: var(--mc-soft);
+	border: 1px solid var(--mc-line);
+}
+body.mcart-co .mcart-co-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 9px; margin: 0; }
+body.mcart-co .mcart-co-qty {
+	position: absolute;
+	top: -7px;
+	right: -7px;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--mc-muted);
+	color: var(--mc-surface);
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 20px;
+	text-align: center;
+}
+body.mcart-co:not(.mcart-past-1) .mcart-co-sum .mcart-co-qty { display: none; }
+body.mcart-co .mcart-co-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+body.mcart-co .mcart-co-item-name { font-weight: 600; font-size: 14.5px; line-height: 1.35; overflow-wrap: anywhere; }
+body.mcart-co .mcart-co-item-meta { font-size: 12.5px; color: var(--mc-muted); }
+body.mcart-co .mcart-co-edit { display: flex; margin-top: 6px; }
+body.mcart-co .mcart-co-edit:empty { display: none; }
+body.mcart-co .mcart-co-stepper { display: inline-flex; align-items: center; height: 30px; padding: 2px; border-radius: 999px; background: var(--mc-soft); }
+body.mcart-co .mcart-co-stepper button {
+	all: unset;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 999px;
+	cursor: pointer;
+	color: var(--mc-text);
+}
+body.mcart-co .mcart-co-stepper button:hover { background: var(--mc-surface); }
+body.mcart-co .mcart-co-stepper button[disabled] { opacity: .35; cursor: default; background: none; }
+body.mcart-co .mcart-co-stepper svg { width: 13px; height: 13px; }
+body.mcart-co .mcart-co-stepper-n { min-width: 24px; text-align: center; font-weight: 650; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+body.mcart-co .mcart-co-item-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+body.mcart-co .mcart-co-item-price { font-weight: 600; font-size: 14.5px; white-space: nowrap; }
+body.mcart-co .mcart-co-item-price small { display: block; font-weight: 400; font-size: 11px; color: var(--mc-muted); }
+body.mcart-co .mcart-co-remove {
+	all: unset;
+	cursor: pointer;
+	font-size: 12.5px;
+	color: var(--mc-muted);
+	text-decoration: underline;
+}
+body.mcart-co .mcart-co-remove:hover { color: var(--mc-text); }
+
+body.mcart-co .mcart-co-coupon { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--mc-line); }
+body.mcart-co .mcart-co-coupon-toggle { all: unset; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--mc-text); text-decoration: underline; }
+body.mcart-co .mcart-co-coupon-form { display: flex; gap: 8px; margin-top: 10px; }
+body.mcart-co .mcart-co-coupon-form[hidden] { display: none; }
+body.mcart-co .mcart-co-coupon-input {
+	flex: 1;
+	min-width: 0;
+	min-height: 46px;
+	padding: 10px 14px;
+	border: 1px solid var(--mc-line);
+	border-radius: 10px;
+	background: var(--mc-field);
+	color: var(--mc-text);
+	font: inherit;
+	font-size: 16px;
+	text-transform: uppercase;
+}
+body.mcart-co .mcart-co-coupon-input:focus { outline: none; border-color: var(--mc-accent); }
+body.mcart-co .mcart-co-coupon-apply {
+	all: unset;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	padding: 0 18px;
+	border-radius: 10px;
+	background: var(--mc-accent);
+	color: var(--mc-accent-text);
+	font-weight: 700;
+	font-size: 14.5px;
+	cursor: pointer;
+}
+body.mcart-co .mcart-co-coupon-apply[disabled] { opacity: .5; cursor: default; }
+body.mcart-co .mcart-co-coupon-msg { margin-top: 8px; font-size: 13.5px; color: var(--mc-save); }
+body.mcart-co .mcart-co-coupon-msg.is-bad { color: var(--mc-bad); }
+body.mcart-co .mcart-co-coupon-msg:empty { display: none; }
+
+body.mcart-co .mcart-co-totals { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--mc-line); }
+body.mcart-co .mcart-co-row { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 14px; color: var(--mc-muted); }
+body.mcart-co .mcart-co-row span:last-child { text-align: right; color: var(--mc-text); }
+body.mcart-co .mcart-co-row--save,
+body.mcart-co .mcart-co-row--save span:last-child { color: var(--mc-save); }
+body.mcart-co .mcart-co-row--save a { margin-left: 6px; font-size: 12.5px; color: var(--mc-muted); }
+body.mcart-co .mcart-co-row--total {
+	align-items: center;
+	margin: 12px 0 0;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: var(--mc-total);
+	font-size: 16px;
+	font-weight: 700;
+}
+body.mcart-co .mcart-co-row--total span,
+body.mcart-co .mcart-co-row--total span:last-child { color: var(--mc-total-text); }
+body.mcart-co .mcart-co-row--total small { display: block; font-size: 11.5px; font-weight: 400; opacity: .75; }
+
+/* ---- Steps ---- */
+
+body.mcart-co .mcart-co-steps {
+	display: flex;
+	gap: 4px;
+	margin: 0 0 20px;
+	padding: 4px;
+	list-style: none;
+	border-radius: 999px;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+}
+body.mcart-co .mcart-co-steps li { flex: 1; margin: 0; padding: 0; list-style: none; }
+body.mcart-co .mcart-co-step {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	width: 100%;
+	min-height: 36px;
+	padding: 0 8px;
+	border-radius: 999px;
+	color: var(--mc-muted);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: default;
+}
+body.mcart-co .mcart-co-step-num {
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	background: var(--mc-soft);
+	color: var(--mc-muted);
+	font-size: 11px;
+	font-weight: 700;
+	flex: none;
+}
+body.mcart-co .mcart-co-step-num svg { display: none; width: 12px; height: 12px; stroke-width: 3; }
+body.mcart-co .mcart-co-steps .is-current .mcart-co-step { background: var(--mc-accent); color: var(--mc-accent-text); }
+body.mcart-co .mcart-co-steps .is-current .mcart-co-step-num { background: var(--mc-accent-text); color: var(--mc-accent); }
+body.mcart-co .mcart-co-steps .is-done .mcart-co-step { background: var(--mc-soft); color: var(--mc-text); cursor: pointer; }
+body.mcart-co .mcart-co-steps .is-done .mcart-co-step-num { background: var(--mc-save); color: var(--mc-on-save); }
+body.mcart-co .mcart-co-steps .is-done .mcart-co-step-num svg { display: block; }
+body.mcart-co .mcart-co-steps .is-done .mcart-co-step-n { display: none; }
+body.mcart-co .mcart-co-steps .is-done .mcart-co-step:hover .mcart-co-step-label { text-decoration: underline; }
+
+/* ---- The form: straight on the page, no box ---- */
+
+body.mcart-co form.checkout { display: block !important; gap: 0 !important; margin: 0; padding: 0; background: none; border: 0; }
+
+/* Themes that wrap the form's two halves in boxes of their own (Blocksy:
+ * .ct-customer-details and .ct-order-review, laid out as a grid with a
+ * frame). display: contents lets the parts inside take part in
+ * MentalCart's one column as if the wrappers were not there. */
+body.mcart-co form.checkout > :is(.ct-customer-details, .ct-order-review) { display: contents !important; }
+body.mcart-co .woocommerce-shipping-totals .ct-shipping-heading { display: none !important; }
+body.mcart-co .woocommerce { width: 100%; }
+body.mcart-co form.checkout::after { content: ""; display: table; clear: both; }
+
+body.mcart-co .mcart-step-head { margin: 0 0 14px; }
+body.mcart-co .mcart-step-head[hidden] { display: none; }
+body.mcart-co .mcart-step-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--mc-text); }
+body.mcart-co .mcart-step-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--mc-muted); }
+body.mcart-co .mcart-sub { margin: 4px 0 10px; font-size: 16px; font-weight: 700; color: var(--mc-text); }
+
+body.mcart-co form.checkout .woocommerce-billing-fields > h3,
+body.mcart-co form.checkout .woocommerce-additional-fields > h3,
+body.mcart-co #order_review_heading { display: none; }
+
+/* !important: themes lay the checkout out in two columns with long
+ * selectors (Astra: .woocommerce-page.woocommerce-checkout form
+ * #customer_details.col2-set, 55% wide, floated), and MentalCart's one
+ * column has to win wherever the theme put its rules. */
+body.mcart-co #customer_details,
+body.mcart-co #customer_details .col-1,
+body.mcart-co #customer_details .col-2,
+body.mcart-co #order_review,
+body.mcart-co #order_review_heading { float: none !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+body.mcart-co #customer_details::before,
+body.mcart-co #customer_details::after { display: none; }
+
+body.mcart-co .woocommerce-billing-fields__field-wrapper,
+body.mcart-co .woocommerce-shipping-fields__field-wrapper,
+body.mcart-co .woocommerce-additional-fields__field-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0 10px;
+}
+
+/* ---- Fields ---- */
+
+body.mcart-co form.checkout .form-row { float: none; width: 100%; margin: 0 0 10px; padding: 0; }
+body.mcart-co form.checkout .form-row-first,
+body.mcart-co form.checkout .form-row-last { width: calc(50% - 5px); }
+
+body.mcart-co form.checkout .form-row label {
+	display: block;
+	margin: 0 0 4px;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--mc-muted);
+}
+body.mcart-co form.checkout .form-row label .optional { font-weight: 400; }
+body.mcart-co form.checkout .form-row .required { display: none; }
+
+body.mcart-co form.checkout input.input-text,
+body.mcart-co form.checkout textarea,
+body.mcart-co form.checkout select,
+body.mcart-co form.checkout .select2-container .select2-selection--single {
+	width: 100%;
+	min-height: 48px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--mc-line);
+	border-radius: 10px;
+	background: var(--mc-field);
+	color: var(--mc-text);
+	font: inherit;
+	font-size: 16px; /* 16px stops iPhones zooming in on focus */
+	line-height: 1.4;
+	box-shadow: none;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+/* The browser's autofill colours (pale yellow or blue) would ignore the look. */
+body.mcart-co form.checkout input.input-text:-webkit-autofill,
+body.mcart-co form.checkout input.input-text:-webkit-autofill:hover,
+body.mcart-co form.checkout input.input-text:-webkit-autofill:focus {
+	-webkit-text-fill-color: var(--mc-text);
+	-webkit-box-shadow: 0 0 0 40px var(--mc-field) inset;
+	caret-color: var(--mc-text);
+}
+body.mcart-co form.checkout input.input-text::placeholder,
+body.mcart-co form.checkout textarea::placeholder { color: var(--mc-muted); opacity: 1; }
+body.mcart-co form.checkout textarea { min-height: 90px; resize: vertical; }
+body.mcart-co form.checkout input.input-text:focus,
+body.mcart-co form.checkout textarea:focus,
+body.mcart-co form.checkout select:focus,
+body.mcart-co form.checkout .select2-container--focus .select2-selection--single,
+body.mcart-co form.checkout .select2-container--open .select2-selection--single {
+	outline: none;
+	border-color: var(--mc-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mc-accent) 14%, transparent);
+}
+
+body.mcart-co form.checkout .select2-container { width: 100% !important; }
+body.mcart-co form.checkout .select2-container .select2-selection--single { display: flex; align-items: center; padding: 0 14px; }
+body.mcart-co form.checkout .select2-container .select2-selection__rendered { padding: 0 !important; color: var(--mc-text); line-height: 1.4; }
+body.mcart-co form.checkout .select2-container .select2-selection__arrow { top: 50%; right: 10px; transform: translateY(-50%); height: 20px; }
+body.mcart-co .select2-dropdown { border-color: var(--mc-line); border-radius: 10px; overflow: hidden; background: var(--mc-surface); color: var(--mc-text); }
+body.mcart-co .select2-results__option--highlighted[aria-selected],
+body.mcart-co .select2-results__option--highlighted[data-selected] { background: var(--mc-accent); color: var(--mc-accent-text); }
+body.mcart-co .select2-search--dropdown .select2-search__field { border: 1px solid var(--mc-line); border-radius: 8px; padding: 8px; font-size: 16px; }
+
+body.mcart-co form.checkout .form-row.woocommerce-invalid input.input-text,
+body.mcart-co form.checkout .form-row.woocommerce-invalid select,
+body.mcart-co form.checkout .form-row.woocommerce-invalid .select2-selection--single { border-color: var(--mc-bad); background: var(--mc-bad-soft); }
+body.mcart-co form.checkout .form-row.woocommerce-validated input.input-text { border-color: var(--mc-line); }
+body.mcart-co form.checkout .form-row .checkout-inline-error-message { margin: 4px 0 0; font-size: 12.5px; color: var(--mc-bad); }
+
+body.mcart-co form.checkout input[type="checkbox"],
+body.mcart-co form.checkout input[type="radio"] {
+	/* The browser's own controls in MentalCart's colour. Some themes draw
+	   their own (Kadence: smaller, squashed radios). */
+	-webkit-appearance: auto !important;
+	appearance: auto !important;
+	width: 18px !important;
+	height: 18px !important;
+	min-width: 18px;
+	margin: 0 8px 0 0;
+	padding: 0;
+	vertical-align: -3px;
+	accent-color: var(--mc-accent);
+}
+body.mcart-co form.checkout .woocommerce-form__label-for-checkbox,
+body.mcart-co #ship-to-different-address label { display: flex; align-items: center; font-weight: 500; font-size: 14.5px; color: var(--mc-text); cursor: pointer; }
+body.mcart-co #ship-to-different-address { margin: 6px 0 12px !important; padding: 0 !important; border: 0 !important; font-size: 14.5px; font-weight: 500; }
+body.mcart-co #ship-to-different-address label { justify-content: flex-start; gap: 0; margin: 0; }
+body.mcart-co #ship-to-different-address input[type="checkbox"] { order: -1; float: none; position: static; margin: 0 8px 0 0; }
+body.mcart-co .woocommerce-account-fields { margin: 4px 0 10px; }
+
+/* ---- Step visibility ----
+ * Nothing is hidden until checkout.js has added the step class, so without
+ * JavaScript the whole form still shows and still works.
+ *
+ * !important here and only here: WooCommerce's address script shows and
+ * hides address rows with an inline display:block whenever the country
+ * changes, and an inline style beats any stylesheet rule without it. */
+
+body.mcart-co form.checkout.mcart-at-details #customer_details .col-2,
+body.mcart-co form.checkout.mcart-at-details .woocommerce-shipping-fields,
+body.mcart-co form.checkout.mcart-at-details .woocommerce-additional-fields,
+body.mcart-co form.checkout.mcart-at-details #order_review,
+body.mcart-co form.checkout.mcart-at-details .mcart-sub,
+body.mcart-co form.checkout.mcart-at-details .mcart-recap { display: none !important; }
+
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-billing-fields,
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-account-fields,
+body.mcart-co form.checkout.mcart-at-delivery #payment { display: none !important; }
+
+body.mcart-co form.checkout.mcart-at-payment #customer_details,
+body.mcart-co form.checkout.mcart-at-payment .mcart-sub--delivery,
+body.mcart-co form.checkout.mcart-at-payment .woocommerce-checkout-review-order-table { display: none !important; }
+
+/* Two-step carts (nothing to ship): the payment step carries the notes. */
+body.mcart-co form.checkout.mcart-at-payment .woocommerce-billing-fields,
+body.mcart-co form.checkout.mcart-at-payment .woocommerce-account-fields { display: none !important; }
+
+/* On the delivery step the review table shows only its shipping rates. */
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table thead,
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table tbody,
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table tfoot tr:not(.woocommerce-shipping-totals) { display: none !important; }
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table,
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table tfoot,
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table tr.woocommerce-shipping-totals,
+body.mcart-co form.checkout.mcart-at-delivery .woocommerce-checkout-review-order-table tr.woocommerce-shipping-totals td {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table tr.woocommerce-shipping-totals th { display: none; }
+
+/* Themes give tables a background, borders and space below (Storefront's
+ * white strip under the delivery options). The table only carries the
+ * delivery options here. */
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table,
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table tfoot,
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table tr,
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table td,
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table th { background: none; border: 0; box-shadow: none; }
+body.mcart-co form.checkout .woocommerce-checkout-review-order-table { margin: 0; }
+
+/* ---- Express payment (Apple Pay, Google Pay, Link) ----
+ * Payment plugins put these at the top of the form. MentalCart shows them
+ * on the payment step instead, above the card options, so step one is only
+ * about who and where. The buttons are not moved in the page (a moved
+ * payment frame reloads and can break); on the payment step the form lays
+ * its parts out in a column and puts them second, after the address card. */
+
+body.mcart-co form.checkout.mcart-at-details :is(#wc-stripe-express-checkout-element, #wc-stripe-express-checkout-button-separator, #wcpay-express-checkout-element, #wcpay-express-checkout-button-separator),
+body.mcart-co form.checkout.mcart-at-delivery :is(#wc-stripe-express-checkout-element, #wc-stripe-express-checkout-button-separator, #wcpay-express-checkout-element, #wcpay-express-checkout-button-separator) { display: none !important; }
+
+body.mcart-co form.checkout.mcart-at-payment { display: flex !important; flex-direction: column; }
+body.mcart-co form.checkout.mcart-at-payment > *,
+body.mcart-co form.checkout.mcart-at-payment > :is(.ct-customer-details, .ct-order-review) > * { order: 10; }
+body.mcart-co form.checkout.mcart-at-payment .woocommerce-NoticeGroup { order: 0; }
+body.mcart-co form.checkout.mcart-at-payment .mcart-recap { order: 1; }
+body.mcart-co form.checkout.mcart-at-payment :is(#wc-stripe-express-checkout-element, #wcpay-express-checkout-element) { order: 2; margin: 0 0 4px; }
+body.mcart-co form.checkout.mcart-at-payment :is(#wc-stripe-express-checkout-button-separator, #wcpay-express-checkout-button-separator) { order: 3; }
+
+body.mcart-co :is(#wc-stripe-express-checkout-button-separator, #wcpay-express-checkout-button-separator) {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 14px 0 16px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--mc-muted);
+	text-align: center;
+}
+body.mcart-co :is(#wc-stripe-express-checkout-button-separator, #wcpay-express-checkout-button-separator)::before,
+body.mcart-co :is(#wc-stripe-express-checkout-button-separator, #wcpay-express-checkout-button-separator)::after { content: ""; flex: 1; height: 1px; background: var(--mc-line); }
+
+/* ---- Returning customers ----
+ * WooCommerce's "Returning customer? Click here to log in", above the form.
+ * Step one only; after that the address is already typed in. */
+
+body.mcart-co.mcart-past-1 .woocommerce-form-login-toggle,
+body.mcart-co.mcart-past-1 form.woocommerce-form-login { display: none !important; }
+body.mcart-co .woocommerce-form-login-toggle .woocommerce-info {
+	margin: 0 0 14px;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--mc-muted);
+	font-size: 14px;
+}
+body.mcart-co .woocommerce-form-login-toggle .woocommerce-info a { color: var(--mc-text); font-weight: 600; }
+body.mcart-co form.woocommerce-form-login p { margin: 0 0 10px; font-size: 14px; color: var(--mc-muted); }
+body.mcart-co form.woocommerce-form-login .form-row { margin: 0 0 10px; }
+body.mcart-co form.woocommerce-form-login label { display: block; margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--mc-muted); }
+body.mcart-co form.woocommerce-form-login .woocommerce-form-login__rememberme { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; color: var(--mc-text); }
+body.mcart-co form.woocommerce-form-login .woocommerce-form-login__submit {
+	all: unset;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: 4px;
+	padding: 0 20px;
+	border-radius: 999px;
+	background: var(--mc-accent);
+	color: var(--mc-accent-text);
+	font-weight: 700;
+	font-size: 14.5px;
+	cursor: pointer;
+}
+body.mcart-co form.woocommerce-form-login .lost_password a { color: var(--mc-text); }
+
+/* ---- A different delivery address ---- */
+
+body.mcart-co .woocommerce-shipping-fields .shipping_address { padding: 2px 0 6px; }
+body.mcart-co .woocommerce-shipping-fields .shipping_address::after { content: ""; display: table; clear: both; }
+body.mcart-co .mcart-sub--delivery { margin-top: 14px; }
+
+/* ---- When WooCommerce refuses the order ---- */
+
+body.mcart-co .woocommerce-NoticeGroup-checkout { margin: 0 0 14px; }
+body.mcart-co .woocommerce-NoticeGroup-checkout .woocommerce-error { margin: 0; }
+body.mcart-co .woocommerce-error li + li { margin-top: 6px; }
+body.mcart-co .woocommerce-error a { color: inherit; font-weight: 600; }
+body.mcart-co .woocommerce-error strong { font-weight: 700; }
+
+/* ---- Address card ---- */
+
+body.mcart-co .mcart-recap {
+	margin: 0 0 16px;
+	padding: 14px 16px;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+}
+body.mcart-co .mcart-recap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+body.mcart-co .mcart-recap-label { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mc-muted); }
+body.mcart-co .mcart-recap-edit { all: unset; cursor: pointer; font-size: 13px; font-weight: 600; text-decoration: underline; color: var(--mc-text); }
+body.mcart-co .mcart-recap-lines { font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+body.mcart-co .mcart-recap-contact { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--mc-line); color: var(--mc-muted); }
+
+/* ---- Delivery methods ---- */
+
+body.mcart-co #shipping_method { margin: 0 0 8px; padding: 0; list-style: none; border: 1px solid var(--mc-line); border-radius: var(--mc-radius); background: var(--mc-surface); overflow: hidden; }
+body.mcart-co #shipping_method li { position: relative; display: flex; align-items: center; margin: 0; padding: 0; list-style: none; text-indent: 0; }
+body.mcart-co #shipping_method li + li { border-top: 1px solid var(--mc-line); }
+body.mcart-co #shipping_method li input[type="radio"] { position: absolute; left: 16px; top: 50%; margin: -9px 0 0; }
+body.mcart-co #shipping_method li label {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 54px;
+	margin: 0;
+	padding: 12px 16px 12px 46px;
+	font-weight: 600;
+	font-size: 14.5px;
+	cursor: pointer;
+}
+body.mcart-co #shipping_method li input[type="hidden"] + label { padding-left: 16px; }
+body.mcart-co #shipping_method li:has(input:checked) { background: var(--mc-soft); }
+body.mcart-co .mcart-ship-price { font-weight: 700; white-space: nowrap; }
+body.mcart-co .woocommerce-shipping-totals td p,
+body.mcart-co .woocommerce-shipping-destination,
+body.mcart-co .woocommerce-shipping-calculator { font-size: 13px; color: var(--mc-muted); }
+
+/* ---- Payment ---- */
+
+/* Themes frame the order review and the payment area (Astra: a border
+ * around #order_review, a grey payment box). MentalCart's cards are the
+ * frame, so these are cleared whatever the theme's selector weight. */
+body.mcart-co #order_review,
+body.mcart-co #payment { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+body.mcart-co #payment ul.payment_methods { margin: 0 0 14px; padding: 0; border: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+body.mcart-co #payment ul.payment_methods::before,
+body.mcart-co #payment ul.payment_methods::after { display: none; }
+body.mcart-co #payment ul.payment_methods li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	line-height: 1.4;
+	text-align: left;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+	overflow: hidden;
+}
+body.mcart-co #payment ul.payment_methods li:has(> input:checked) { border-color: var(--mc-accent); box-shadow: 0 0 0 1px var(--mc-accent); }
+body.mcart-co #payment ul.payment_methods li { position: relative; }
+body.mcart-co #payment ul.payment_methods li > input[type="radio"] {
+	/* Some themes hide the real radio and draw an icon-font circle instead
+	   (Storefront); MentalCart shows the real one, in its colour. */
+	position: absolute !important;
+	top: 20px;
+	left: 16px;
+	margin: 0 !important;
+	clip: auto !important;
+	clip-path: none !important;
+	width: 18px !important;
+	height: 18px !important;
+	opacity: 1 !important;
+	overflow: visible !important;
+}
+body.mcart-co #payment ul.payment_methods li > label { background: none !important; border: 0 !important; box-shadow: none !important; }
+body.mcart-co #payment ul.payment_methods li > label::before,
+body.mcart-co #payment ul.payment_methods li > label::after { display: none !important; content: none !important; }
+body.mcart-co #payment ul.payment_methods li > label {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	min-height: 58px;
+	margin: 0;
+	padding: 12px 16px 12px 46px;
+	font-weight: 600;
+	font-size: 15px;
+	cursor: pointer;
+}
+body.mcart-co #payment ul.payment_methods li > label img { max-height: 24px; width: auto; margin: 0; float: none; vertical-align: middle; }
+body.mcart-co #payment ul.payment_methods li > label img:first-of-type { margin-left: auto; }
+body.mcart-co #payment .payment_box {
+	margin: 0 !important;
+	padding: 4px 16px 16px !important;
+	background: none !important;
+	border: 0 !important;
+	color: var(--mc-text);
+	font-size: 14px;
+}
+body.mcart-co #payment .payment_box::before { display: none; }
+body.mcart-co #payment .payment_box p:last-child { margin-bottom: 0; }
+body.mcart-co #payment .payment_box fieldset { border: 0; margin: 0; padding: 0; background: none; }
+
+body.mcart-co #payment .place-order { margin: 0; padding: 0; }
+body.mcart-co .woocommerce-terms-and-conditions-wrapper,
+body.mcart-co .woocommerce-privacy-policy-text { font-size: 12.5px; color: var(--mc-muted); }
+body.mcart-co .woocommerce-privacy-policy-text p { margin: 0 0 10px; }
+body.mcart-co .woocommerce-terms-and-conditions-wrapper a,
+body.mcart-co .woocommerce-privacy-policy-text a,
+body.mcart-co .mcart-terms-note a { color: var(--mc-text); }
+body.mcart-co .mcart-terms-note { margin: 10px 0 0; text-align: center; font-size: 12.5px; color: var(--mc-muted); }
+
+/* ---- Buttons ---- */
+
+body.mcart-co #place_order,
+body.mcart-co .mcart-next {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 54px;
+	margin: 8px 0 0;
+	padding: 0 22px;
+	border-radius: 999px;
+	background: var(--mc-accent);
+	color: var(--mc-accent-text);
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 1.2;
+	text-align: center;
+	cursor: pointer;
+	float: none;
+	transition: opacity .15s ease, transform .15s ease;
+}
+body.mcart-co .mcart-next svg { width: 18px; height: 18px; }
+body.mcart-co #place_order:hover,
+body.mcart-co .mcart-next:hover { opacity: .9; }
+body.mcart-co #place_order:active,
+body.mcart-co .mcart-next:active { transform: scale(.995); }
+body.mcart-co #place_order:focus-visible,
+body.mcart-co .mcart-next:focus-visible { outline: 2px solid var(--mc-accent); outline-offset: 3px; }
+
+body.mcart-co .mcart-nav { margin-top: 6px; }
+body.mcart-co .mcart-nav [hidden] { display: none; }
+body.mcart-co .mcart-back {
+	all: unset;
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	margin-top: 12px;
+	padding: 6px;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mc-muted);
+	text-decoration: underline;
+	cursor: pointer;
+}
+body.mcart-co .mcart-back:hover { color: var(--mc-text); }
+body.mcart-co .mcart-step-msg { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--mc-bad); }
+body.mcart-co .mcart-step-msg:empty { display: none; }
+
+/* ---- Notices ---- */
+
+body.mcart-co .woocommerce-NoticeGroup,
+body.mcart-co .woocommerce-notices-wrapper { margin: 0; }
+body.mcart-co .woocommerce-error,
+body.mcart-co .woocommerce-message,
+body.mcart-co .woocommerce-info {
+	margin: 0 0 14px;
+	padding: 12px 16px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--mc-surface);
+	color: var(--mc-text);
+	font-size: 14px;
+	list-style: none;
+}
+body.mcart-co .woocommerce-error { background: var(--mc-bad-soft); color: var(--mc-bad); }
+body.mcart-co .woocommerce-error::before,
+body.mcart-co .woocommerce-message::before,
+body.mcart-co .woocommerce-info::before { display: none; }
+body.mcart-co .woocommerce-error li { margin: 0; padding: 0; list-style: none; }
+body.mcart-co .woocommerce-form-login-toggle .woocommerce-info { border: 1px solid var(--mc-line); }
+body.mcart-co form.woocommerce-form-login {
+	margin: 0 0 16px;
+	padding: 16px;
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+	background: var(--mc-surface);
+}
+body.mcart-co form.woocommerce-form-login input.input-text { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--mc-line); border-radius: 10px; font-size: 16px; background: var(--mc-field); color: var(--mc-text); }
+
+/* While WooCommerce refreshes totals it greys blocks out with blockUI. */
+body.mcart-co .blockUI.blockOverlay { background: var(--mc-canvas) !important; opacity: .6 !important; border-radius: inherit; }
+
+@media (max-width: 420px) {
+	body.mcart-co .mcart-co-step-label { font-size: 12.5px; }
+	body.mcart-co .mcart-co-step { gap: 5px; padding: 0 4px; }
+}
+
+/* ==================================================================
+ * Thank-you page
+ * ================================================================== */
+
+body.mcart-ty-page .mcart-ty-wrap { max-width: 680px; }
+body.mcart-co .mcart-ty-card .mcart-co-row--total { margin-top: 12px; }
+body.mcart-ty-page .woocommerce-order,
+body.mcart-ty-page .mcart-ty { display: flex; flex-direction: column; gap: 16px; }
+
+body.mcart-co .mcart-ty-hero {
+	padding: 30px 22px;
+	text-align: center;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+}
+body.mcart-co .mcart-ty-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	margin-bottom: 14px;
+	border-radius: 999px;
+	background: var(--mc-save);
+	color: var(--mc-on-save);
+}
+body.mcart-co .mcart-ty-mark svg { width: 30px; height: 30px; stroke-width: 2.4; }
+body.mcart-co .mcart-ty-mark--bad { background: var(--mc-bad); }
+body.mcart-co .mcart-ty-title {
+	margin: 0 0 8px;
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -.02em;
+	line-height: 1.2;
+	color: var(--mc-text);
+}
+body.mcart-co .mcart-ty-lead { margin: 0 auto; max-width: 46ch; color: var(--mc-muted); font-size: 15.5px; }
+
+body.mcart-co .mcart-ty-card {
+	padding: 20px 22px;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+}
+body.mcart-co .mcart-ty-head { margin: 0 0 14px; font-size: 17px; font-weight: 700; color: var(--mc-text); }
+body.mcart-co .mcart-ty-items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+body.mcart-co .mcart-ty-gateway h2,
+body.mcart-co .mcart-ty-gateway h3 { margin: 0 0 10px; font-size: 17px; color: var(--mc-text); }
+body.mcart-co .mcart-ty-gateway ul { margin: 0; padding: 0; list-style: none; }
+body.mcart-co .mcart-ty-gateway li { margin: 0 0 4px; }
+body.mcart-co .mcart-ty-gateway p:last-child { margin-bottom: 0; }
+
+body.mcart-co .mcart-ty-details { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 600px) {
+	body.mcart-co .mcart-ty-details { grid-template-columns: 1fr 1fr; }
+}
+body.mcart-co .mcart-ty-label { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--mc-muted); }
+body.mcart-co .mcart-ty-detail p { margin: 0; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+
+body.mcart-co .mcart-ty-downloads { margin: 0; padding: 0; list-style: none; }
+body.mcart-co .mcart-ty-downloads li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+body.mcart-co .mcart-ty-downloads li + li { border-top: 1px solid var(--mc-line); }
+
+body.mcart-co .mcart-ty-next { margin: 0; text-align: center; color: var(--mc-muted); font-size: 14.5px; }
+
+body.mcart-co .mcart-ty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+body.mcart-co .mcart-ty-hero .mcart-ty-actions { margin-top: 18px; }
+body.mcart-co .mcart-ty-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 50px;
+	padding: 0 26px;
+	border-radius: 999px;
+	background: var(--mc-accent);
+	color: var(--mc-accent-text);
+	font-weight: 700;
+	font-size: 15.5px;
+	text-decoration: none;
+}
+body.mcart-co .mcart-ty-btn:hover { opacity: .9; color: var(--mc-accent-text); }
+body.mcart-co .mcart-ty-btn--ghost { background: transparent; color: var(--mc-text); border: 1.5px solid var(--mc-line); }
+body.mcart-co .mcart-ty-btn--ghost:hover { color: var(--mc-text); border-color: var(--mc-text); }
+body.mcart-co .mcart-ty-btn--small { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+/* WooCommerce's guest email check, when a guest opens the page in another browser. */
+body.mcart-ty-page form.woocommerce-verify-email {
+	padding: 22px;
+	background: var(--mc-surface);
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+}
+body.mcart-ty-page form.woocommerce-verify-email input.input-text {
+	width: 100%;
+	min-height: 48px;
+	padding: 12px 14px;
+	border: 1px solid var(--mc-line);
+	border-radius: 10px;
+	font-size: 16px;
+}
+body.mcart-ty-page form.woocommerce-verify-email button { margin-top: 12px; }

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mentalcart/cart-icon",
+	"version": "0.10.0",
+	"title": "MentalCart cart icon",
+	"category": "theme",
+	"icon": "cart",
+	"description": "A cart icon with the number of items. It opens the MentalCart side cart.",
+	"keywords": [ "cart", "basket", "mini cart", "side cart" ],
+	"textdomain": "mentalcart",
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

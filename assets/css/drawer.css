@@ -1,0 +1,789 @@
+/*
+ * MentalCart - side cart.
+ *
+ * Every colour comes from a variable, so the looks (light or dark, purple
+ * or black) only ever change the variables. Everything is
+ * scoped under #mcart-root: the id outranks a theme's button, link and
+ * heading styles without needing !important everywhere.
+ */
+
+#mcart-root {
+	--mcart-accent: #16161a;
+	--mcart-accent-text: #ffffff;
+	--mcart-surface: #ffffff;
+	--mcart-canvas: #f6f6f8;
+	--mcart-text: #16161a;
+	--mcart-muted: #6e6e78;
+	--mcart-line: #e8e8ec;
+	--mcart-soft: #f1f1f4;
+	--mcart-save: #0f7b3e;
+	--mcart-shade: rgba(16, 16, 20, .45);
+	--mcart-radius: 16px;
+	--mcart-width: 420px;
+
+	position: fixed;
+	inset: 0;
+	z-index: 2147483000;
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--mcart-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+#mcart-root.mcart--dark {
+	--mcart-accent: #f2f2f4;
+	--mcart-accent-text: #121215;
+	--mcart-surface: #1b1b20;
+	--mcart-canvas: #121215;
+	--mcart-text: #f2f2f4;
+	--mcart-muted: #a1a1ab;
+	--mcart-line: #2c2c33;
+	--mcart-soft: #26262d;
+	--mcart-save: #5fd68f;
+	--mcart-shade: rgba(0, 0, 0, .6);
+}
+
+/* A theme's own mini cart that drops down when the cart icon is hovered
+ * (Storefront). The icon opens MentalCart's side cart, so a second cart
+ * popping up under the pointer is only in the way. */
+.site-header-cart .widget_shopping_cart { display: none !important; }
+
+/* MentalCart's own purple, the default. "Black" keeps the neutral set above. */
+#mcart-root.mcart--violet {
+	--mcart-accent: #5b3df5;
+	--mcart-accent-text: #ffffff;
+	--mcart-text: #0e1120;
+	--mcart-soft: #f1eeff;
+}
+#mcart-root.mcart--dark.mcart--violet {
+	--mcart-accent: #7458ff;
+	--mcart-accent-text: #ffffff;
+	--mcart-text: #f2f2f4;
+	--mcart-soft: #26262d;
+}
+
+#mcart-root[hidden] { display: none; }
+
+#mcart-root *,
+#mcart-root *::before,
+#mcart-root *::after { box-sizing: border-box; }
+
+/* Themes style bare buttons, links and headings. Start from nothing. */
+#mcart-root button {
+	all: unset;
+	box-sizing: border-box;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+#mcart-root a { text-decoration: none; color: inherit; box-shadow: none; }
+#mcart-root h2,
+#mcart-root p,
+#mcart-root ul,
+#mcart-root li { margin: 0; padding: 0; list-style: none; border: 0; background: none; }
+#mcart-root svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	flex: none;
+}
+#mcart-root :focus-visible {
+	outline: 2px solid var(--mcart-accent);
+	outline-offset: 2px;
+}
+
+/* ---- Backdrop and panel ---- */
+
+#mcart-root .mcart-backdrop {
+	position: absolute;
+	inset: 0;
+	background: var(--mcart-shade);
+	opacity: 0;
+	transition: opacity .25s ease;
+}
+
+#mcart-root .mcart-panel {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: min(var(--mcart-width), 92vw);
+	display: flex;
+	flex-direction: column;
+	background: var(--mcart-canvas);
+	box-shadow: -12px 0 40px rgba(0, 0, 0, .14);
+	transform: translateX(100%);
+	transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+	outline: none;
+	overscroll-behavior: contain;
+}
+#mcart-root.mcart--left .mcart-panel {
+	right: auto;
+	left: 0;
+	transform: translateX(-100%);
+	box-shadow: 12px 0 40px rgba(0, 0, 0, .14);
+}
+
+#mcart-root.is-open .mcart-backdrop { opacity: 1; }
+#mcart-root.is-open .mcart-panel { transform: none; }
+#mcart-root.is-instant .mcart-backdrop,
+#mcart-root.is-instant .mcart-panel { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	#mcart-root .mcart-backdrop,
+	#mcart-root .mcart-panel { transition: none; }
+}
+
+/* ---- Header ---- */
+
+#mcart-root .mcart-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 64px;
+	padding: 0 16px 0 20px;
+	background: var(--mcart-surface);
+	border-bottom: 1px solid var(--mcart-line);
+}
+#mcart-root .mcart-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font: inherit;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -.01em;
+	color: var(--mcart-text);
+	text-transform: none;
+}
+#mcart-root .mcart-head-count {
+	min-width: 22px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--mcart-accent);
+	color: var(--mcart-accent-text);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.6;
+	text-align: center;
+}
+#mcart-root .mcart-head-count.is-zero { display: none; }
+#mcart-root .mcart-x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 999px;
+	background: var(--mcart-soft);
+	color: var(--mcart-text);
+}
+#mcart-root .mcart-x:hover { background: var(--mcart-line); }
+
+/* ---- Content ---- */
+
+#mcart-root .mcart-content {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+#mcart-root .mcart-body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
+	padding: 14px;
+}
+#mcart-root .mcart-lines { display: flex; flex-direction: column; gap: 10px; }
+
+#mcart-root .mcart-line {
+	display: flex;
+	gap: 12px;
+	padding: 12px;
+	background: var(--mcart-surface);
+	border: 1px solid var(--mcart-line);
+	border-radius: var(--mcart-radius);
+	transition: opacity .2s ease;
+}
+#mcart-root .mcart-line.is-busy { opacity: .55; pointer-events: none; }
+
+#mcart-root .mcart-thumb {
+	flex: none;
+	width: 76px;
+	height: 76px;
+	border-radius: calc(var(--mcart-radius) - 4px);
+	overflow: hidden;
+	background: var(--mcart-soft);
+}
+#mcart-root .mcart-thumb a { display: block; height: 100%; }
+#mcart-root .mcart-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+#mcart-root .mcart-line-main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+#mcart-root .mcart-line-top { display: flex; align-items: flex-start; gap: 8px; }
+#mcart-root .mcart-name {
+	flex: 1;
+	min-width: 0;
+	font-weight: 650;
+	line-height: 1.35;
+	color: var(--mcart-text);
+	overflow-wrap: anywhere;
+}
+#mcart-root a.mcart-name:hover { text-decoration: underline; }
+#mcart-root .mcart-remove {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+	padding: 4px 6px;
+	border-radius: 8px;
+	color: var(--mcart-muted);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+#mcart-root .mcart-remove svg { width: 14px; height: 14px; }
+#mcart-root .mcart-remove:hover { background: var(--mcart-soft); color: var(--mcart-text); }
+
+#mcart-root .mcart-meta {
+	align-self: flex-start;
+	max-width: 100%;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--mcart-soft);
+	color: var(--mcart-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+#mcart-root .mcart-line-bottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+#mcart-root .mcart-qty {
+	display: inline-flex;
+	align-items: center;
+	height: 34px;
+	padding: 3px;
+	border-radius: 999px;
+	background: var(--mcart-soft);
+}
+#mcart-root .mcart-step {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	color: var(--mcart-text);
+}
+#mcart-root .mcart-step svg { width: 14px; height: 14px; }
+#mcart-root .mcart-step:hover { background: var(--mcart-surface); }
+#mcart-root .mcart-step[disabled],
+#mcart-root .mcart-step[aria-disabled="true"] { opacity: .35; background: none; }
+#mcart-root .mcart-step[disabled] { cursor: default; }
+#mcart-root .mcart-qty-value {
+	min-width: 26px;
+	text-align: center;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+#mcart-root .mcart-qty-fixed { color: var(--mcart-muted); font-size: 13.5px; }
+
+#mcart-root .mcart-price {
+	flex: none;
+	font-weight: 700;
+	white-space: nowrap;
+	text-align: right;
+}
+#mcart-root .mcart-line-top .mcart-price { margin-left: auto; }
+#mcart-root .mcart-price del {
+	margin-right: 4px;
+	font-weight: 400;
+	font-size: 13px;
+	color: var(--mcart-muted);
+	opacity: 1;
+}
+#mcart-root .mcart-price ins { text-decoration: none; background: none; }
+#mcart-root .mcart-price small { display: block; font-weight: 400; font-size: 11.5px; color: var(--mcart-muted); }
+
+/* ---- Footer ---- */
+
+#mcart-root .mcart-foot {
+	padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+	background: var(--mcart-surface);
+	border-top: 1px solid var(--mcart-line);
+}
+#mcart-root .mcart-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-weight: 700;
+	font-size: 16px;
+}
+#mcart-root .mcart-row + .mcart-row { margin-top: 4px; }
+#mcart-root .mcart-row small { font-weight: 400; font-size: 12px; color: var(--mcart-muted); }
+#mcart-root .mcart-row--save { font-weight: 500; font-size: 14px; color: var(--mcart-save); }
+#mcart-root .mcart-uncoupon { margin-left: 6px; font-size: 12px; color: var(--mcart-muted); text-decoration: underline; }
+#mcart-root .mcart-uncoupon:hover { color: var(--mcart-text); }
+
+/* ---- Discount code ---- */
+
+#mcart-root .mcart-coupon { margin: -4px 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--mcart-line); }
+#mcart-root .mcart-coupon-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 4px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mcart-text);
+}
+#mcart-root .mcart-coupon-toggle svg { width: 16px; height: 16px; transition: transform .2s ease; }
+#mcart-root .mcart-coupon-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+#mcart-root .mcart-coupon-form { display: flex; gap: 8px; margin-top: 8px; }
+#mcart-root .mcart-coupon-form[hidden] { display: none; }
+#mcart-root .mcart-coupon-input {
+	flex: 1;
+	min-width: 0;
+	height: 44px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--mcart-line);
+	border-radius: 12px;
+	background: var(--mcart-canvas);
+	color: var(--mcart-text);
+	font: inherit;
+	font-size: 16px;
+	text-transform: uppercase;
+	box-shadow: none;
+}
+#mcart-root .mcart-coupon-input:focus { outline: none; border-color: var(--mcart-accent); }
+#mcart-root .mcart-coupon-apply {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 16px;
+	border-radius: 12px;
+	background: var(--mcart-accent);
+	color: var(--mcart-accent-text);
+	font-weight: 700;
+	font-size: 14px;
+}
+#mcart-root .mcart-coupon-apply[disabled] { opacity: .5; cursor: default; }
+#mcart-root .mcart-live.is-ok { background: var(--mcart-save); color: #fff; }
+#mcart-root .mcart-note { margin-top: 4px; font-size: 13px; color: var(--mcart-muted); }
+
+#mcart-root .mcart-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 52px;
+	margin-top: 14px;
+	padding: 0 20px;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 1.2;
+	text-align: center;
+	transition: transform .15s ease, opacity .15s ease;
+}
+#mcart-root .mcart-btn--main { background: var(--mcart-accent); color: var(--mcart-accent-text); }
+#mcart-root .mcart-btn--main:hover { opacity: .9; color: var(--mcart-accent-text); }
+#mcart-root .mcart-btn--main:active { transform: scale(.99); }
+#mcart-root .mcart-btn--ghost {
+	width: auto;
+	min-height: 46px;
+	background: transparent;
+	border: 1.5px solid var(--mcart-line);
+	color: var(--mcart-text);
+}
+#mcart-root .mcart-btn--ghost:hover { border-color: var(--mcart-text); }
+#mcart-root .mcart-link {
+	display: block;
+	width: 100%;
+	margin-top: 10px;
+	padding: 6px;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--mcart-muted);
+}
+#mcart-root .mcart-link:hover { color: var(--mcart-text); text-decoration: underline; }
+
+/* ---- Empty ---- */
+
+#mcart-root .mcart-content.is-empty { justify-content: center; }
+#mcart-root .mcart-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 40px 28px;
+	text-align: center;
+}
+#mcart-root .mcart-empty-icon {
+	width: 56px;
+	height: 56px;
+	padding: 14px;
+	margin-bottom: 8px;
+	border-radius: 999px;
+	background: var(--mcart-soft);
+	stroke-width: 1.8;
+}
+#mcart-root .mcart-empty-title { font-weight: 700; font-size: 18px; }
+#mcart-root .mcart-empty-text { color: var(--mcart-muted); max-width: 26ch; }
+#mcart-root .mcart-empty .mcart-btn { margin-top: 14px; }
+
+/* ---- Change options (size, colour) ---- */
+
+#mcart-root .mcart-change {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	height: 30px;
+	padding: 0 8px 0 11px;
+	border-radius: 999px;
+	background: var(--mcart-soft);
+	color: var(--mcart-text);
+	font-size: 12.5px;
+	font-weight: 650;
+}
+#mcart-root .mcart-change svg { width: 14px; height: 14px; }
+#mcart-root .mcart-change:hover { background: var(--mcart-line); }
+#mcart-root .mcart-line-bottom .mcart-remove { margin-left: auto; }
+
+#mcart-root .mcart-sheet { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; }
+#mcart-root .mcart-sheet-bg { position: absolute; inset: 0; background: var(--mcart-shade); opacity: 0; transition: opacity .2s ease; }
+#mcart-root .mcart-sheet-card {
+	position: relative;
+	max-height: 88%;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+	border-radius: 20px 20px 0 0;
+	background: var(--mcart-surface);
+	box-shadow: 0 -10px 30px rgba(0, 0, 0, .12);
+	transform: translateY(100%);
+	transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+#mcart-root .mcart-sheet.is-in .mcart-sheet-bg { opacity: 1; }
+#mcart-root .mcart-sheet.is-in .mcart-sheet-card { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+	#mcart-root .mcart-sheet-bg,
+	#mcart-root .mcart-sheet-card { transition: none; }
+}
+#mcart-root .mcart-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+#mcart-root .mcart-sheet-kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mcart-muted); }
+#mcart-root .mcart-sheet-title { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--mcart-text); }
+#mcart-root .mcart-sheet-now { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+#mcart-root .mcart-sheet-img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--mcart-soft); flex: none; }
+#mcart-root .mcart-sheet-img[hidden] { display: none; }
+#mcart-root .mcart-sheet-price { font-weight: 700; font-size: 16px; color: var(--mcart-text); }
+#mcart-root .mcart-sheet-price del { font-weight: 400; color: var(--mcart-muted); margin-right: 4px; }
+#mcart-root .mcart-sheet-price ins { text-decoration: none; }
+#mcart-root .mcart-sheet-state { margin: 2px 0 0; font-size: 13px; color: var(--mcart-muted); }
+#mcart-root .mcart-sheet-state:empty { display: none; }
+#mcart-root .mcart-sheet-state.is-bad { color: #c62828; }
+#mcart-root.mcart--dark .mcart-sheet-state.is-bad { color: #ff8a80; }
+#mcart-root .mcart-sheet-group + .mcart-sheet-group { margin-top: 14px; }
+#mcart-root .mcart-sheet-label { margin: 0 0 8px; font-size: 13px; font-weight: 650; color: var(--mcart-text); }
+#mcart-root .mcart-sheet-values { display: flex; flex-wrap: wrap; gap: 8px; }
+#mcart-root .mcart-opt {
+	min-width: 48px;
+	min-height: 40px;
+	padding: 8px 14px;
+	border-radius: 12px;
+	background: var(--mcart-surface);
+	box-shadow: inset 0 0 0 1px var(--mcart-line);
+	color: var(--mcart-text);
+	font-size: 14px;
+	font-weight: 600;
+	text-align: center;
+}
+#mcart-root .mcart-opt:hover { box-shadow: inset 0 0 0 1px var(--mcart-muted); }
+#mcart-root .mcart-opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--mcart-accent); background: var(--mcart-soft); }
+#mcart-root .mcart-opt.is-off { color: var(--mcart-muted); border-style: dashed; box-shadow: inset 0 0 0 1px var(--mcart-line); background: transparent; }
+#mcart-root .mcart-opt[disabled] { opacity: .4; text-decoration: line-through; cursor: default; }
+#mcart-root .mcart-sheet-err { margin: 14px 0 0; font-size: 13.5px; font-weight: 600; color: #c62828; }
+#mcart-root.mcart--dark .mcart-sheet-err { color: #ff8a80; }
+#mcart-root .mcart-sheet-err[hidden] { display: none; }
+#mcart-root .mcart-sheet-save { margin-top: 18px; }
+#mcart-root .mcart-sheet-save[disabled] { opacity: .45; cursor: default; transform: none; }
+#mcart-root .mcart-sheet.is-busy .mcart-sheet-save { opacity: .6; }
+
+/* ---- Undo after removing ---- */
+
+#mcart-root .mcart-undo-row { list-style: none; margin: 0; padding: 0; }
+#mcart-root .mcart-undo {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 52px;
+	padding: 10px 14px;
+	border: 1px dashed var(--mcart-line);
+	border-radius: var(--mcart-radius);
+	color: var(--mcart-muted);
+	font-size: 14px;
+	animation: mcart-in .2s ease;
+}
+#mcart-root .mcart-body > .mcart-undo { margin-bottom: 10px; }
+#mcart-root .mcart-undo span { min-width: 0; overflow-wrap: anywhere; }
+#mcart-root .mcart-undo-btn {
+	flex: none;
+	padding: 6px 2px;
+	font-weight: 700;
+	font-size: 14px;
+	color: var(--mcart-text);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+#mcart-root .mcart-undo-btn[disabled] { opacity: .5; }
+@keyframes mcart-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #mcart-root .mcart-undo { animation: none; } }
+
+/* ---- Messages ---- */
+
+#mcart-root .mcart-live:empty { display: none; }
+#mcart-root .mcart-live {
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: 14px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--mcart-text);
+	color: var(--mcart-surface);
+	font-size: 14px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+}
+
+/* ---- Page state while open ---- */
+
+html.mcart-locked,
+html.mcart-locked body { overflow: hidden; }
+
+/* ---- MentalCart's cart icon ----
+ * One button for the shortcode, the block, the menu item, the Elementor
+ * widget and the floating button. --mcart-is (icon size, per device) and
+ * --mcart-istroke (line thickness) come from Side cart > Cart icon; the
+ * button and the count badge are worked out from the icon size, so they
+ * grow and shrink with it.
+ *
+ * It is a <button>, and many themes paint every button (background, border,
+ * padding, shadow, uppercase text, hover colours). The !important resets
+ * keep the icon looking the same in every theme. */
+
+.mcart-icon {
+	--mcart-is: 22px;
+	--mcart-istroke: 2;
+	--mcart-ibox: calc(var(--mcart-is) * 1.9);
+	--mcart-iaccent: #16161a;
+	position: relative !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	width: var(--mcart-ibox) !important;
+	height: var(--mcart-ibox) !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	max-width: none !important;
+	margin: 0;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: var(--mcart-iradius, 999px) !important;
+	outline-offset: 2px;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: inherit !important;
+	font-size: var(--mcart-is) !important;
+	line-height: 1 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	text-decoration: none !important;
+	vertical-align: middle;
+	cursor: pointer;
+	transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+.mcart-icon--violet { --mcart-iaccent: #5b3df5; }
+.mcart-icon:hover,
+.mcart-icon:focus,
+.mcart-icon:active {
+	background: transparent !important;
+	color: inherit !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+.mcart-icon:focus-visible { outline: 2px solid var(--mcart-iaccent); }
+.mcart-icon svg {
+	display: block !important;
+	width: var(--mcart-is) !important;
+	height: var(--mcart-is) !important;
+	max-width: none !important;
+	margin: 0 !important;
+	fill: none !important;
+	stroke: currentColor !important;
+	stroke-width: var(--mcart-istroke) !important;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* The count badge: anchored to the icon's top right corner, sized from it. */
+.mcart-icon .mcart-count {
+	position: absolute;
+	top: calc(50% - var(--mcart-is) * .82);
+	left: calc(50% + var(--mcart-is) * .14);
+	box-sizing: border-box;
+	min-width: max(14px, calc(var(--mcart-is) * .76));
+	height: max(14px, calc(var(--mcart-is) * .76));
+	padding: 0 max(3px, calc(var(--mcart-is) * .18));
+	border-radius: 999px;
+	background: var(--mcart-iaccent);
+	color: #fff;
+	font-family: inherit;
+	font-size: max(9px, calc(var(--mcart-is) * .46));
+	font-weight: 700;
+	font-style: normal;
+	line-height: max(14px, calc(var(--mcart-is) * .76));
+	text-align: center;
+	letter-spacing: 0;
+	pointer-events: none;
+}
+.mcart-icon .mcart-count.is-zero { display: none; }
+
+/* Background choices. "None" is the icon alone. */
+.mcart-icon--bg-soft,
+.mcart-icon--bg-soft:hover,
+.mcart-icon--bg-soft:focus {
+	background: rgba(0, 0, 0, .06) !important;
+	background: color-mix(in srgb, currentColor 9%, transparent) !important;
+}
+.mcart-icon--bg-outline,
+.mcart-icon--bg-outline:hover,
+.mcart-icon--bg-outline:focus {
+	box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .18) !important;
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 28%, transparent) !important;
+}
+.mcart-icon--bg-solid,
+.mcart-icon--bg-solid:hover,
+.mcart-icon--bg-solid:focus,
+.mcart-icon--float,
+.mcart-icon--float:hover,
+.mcart-icon--float:focus {
+	background: var(--mcart-iaccent) !important;
+	color: #fff !important;
+}
+.mcart-icon--bg-solid .mcart-count,
+.mcart-icon--float .mcart-count {
+	background: #fff;
+	color: var(--mcart-iaccent);
+	box-shadow: 0 0 0 1.5px var(--mcart-iaccent);
+}
+.mcart-icon--bg-soft:hover,
+.mcart-icon--bg-outline:hover,
+.mcart-icon--bg-solid:hover { transform: scale(1.04); }
+
+/* Inside menus: no theme link padding or underline around it. */
+.mcart-menu-item { display: flex; align-items: center; list-style: none; }
+.mcart-menu-item > .mcart-icon { margin: 0 4px; }
+
+/* The floating button, for pages without a cart icon. Below the open
+   drawer (#mcart-root), above almost everything else. */
+.mcart-float {
+	position: fixed;
+	bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+	z-index: 2147482000;
+	line-height: 0;
+}
+.mcart-float[hidden] { display: none !important; }
+.mcart-float--right { right: 18px; }
+.mcart-float--left { left: 18px; }
+.mcart-icon--float { --mcart-ibox: calc(var(--mcart-is) * 2.45); border-radius: 999px !important; }
+.mcart-icon--float,
+.mcart-icon--float:hover,
+.mcart-icon--float:focus {
+	box-shadow: 0 10px 26px -8px rgba(16, 16, 20, .45), 0 2px 6px rgba(16, 16, 20, .12) !important;
+}
+.mcart-icon--float:hover { transform: translateY(-2px); }
+html.mcart-locked .mcart-float { visibility: hidden; }
+
+/* Plain "Cart" link, when the side cart is off for this visitor. */
+.mcart-icon--link {
+	width: auto !important;
+	height: auto !important;
+	font-size: inherit !important;
+}
+
+/* A theme's own mini cart that drops down when its cart icon is hovered.
+   The icon opens MentalCart's side cart, so a second cart under the pointer
+   is only in the way. */
+.ast-site-header-cart .widget_shopping_cart,
+.ast-site-header-cart .ast-site-header-cart-data,
+.ct-header-cart .ct-cart-content,
+.current-shop-items-dropdown,
+.cart-item.has-dropdown .nav-dropdown,
+.wd-dropdown-cart,
+.nv-nav-cart,
+.header-cart .widget_shopping_cart,
+.fusion-menu-cart-items { display: none !important; }
+
+@media (max-width: 480px) {
+	#mcart-root .mcart-thumb { width: 68px; height: 68px; }
+}
+
+/* 0.15.3: a line with Change no longer runs off the side on phones.
+   Quantity + Change + Remove need about 270px; a phone drawer line has 190-260px.
+   Narrow lines get a smaller picture, an icon-only Remove (its name stays for
+   screen readers) and slimmer controls; anything still too wide wraps instead
+   of being cut off. */
+#mcart-root .mcart-line-main { container: mcart-line / inline-size; }
+@media (max-width: 400px) {
+	#mcart-root .mcart-thumb { width: 56px; height: 56px; }
+}
+@container mcart-line (max-width: 270px) {
+	#mcart-root .mcart-line-bottom { flex-wrap: wrap; gap: 6px; }
+	#mcart-root .mcart-qty { height: 32px; }
+	#mcart-root .mcart-step { width: 26px; height: 26px; }
+	#mcart-root .mcart-qty-value { min-width: 22px; }
+	#mcart-root .mcart-change { padding: 0 7px 0 10px; }
+	#mcart-root .mcart-remove { padding: 5px; }
+	#mcart-root .mcart-remove span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+}

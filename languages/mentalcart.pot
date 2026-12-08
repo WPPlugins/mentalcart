@@ -1,0 +1,1964 @@
+# Copyright (C) 2026 Haddiction LTD
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MentalCart - Side Cart & Checkout for WooCommerce 0.16.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mentalcart\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T00:46:04+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: MentalCart make-pot\n"
+"X-Domain: mentalcart\n"
+
+#: blocks/cart-icon/block.json
+msgctxt "block title"
+msgid "MentalCart cart icon"
+msgstr ""
+
+#: blocks/cart-icon/block.json
+msgctxt "block description"
+msgid "A cart icon with the number of items. It opens the MentalCart side cart."
+msgstr ""
+
+#: blocks/cart-icon/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr ""
+
+#: blocks/cart-icon/block.json
+msgctxt "block keyword"
+msgid "basket"
+msgstr ""
+
+#: blocks/cart-icon/block.json
+msgctxt "block keyword"
+msgid "mini cart"
+msgstr ""
+
+#: blocks/cart-icon/block.json
+msgctxt "block keyword"
+msgid "side cart"
+msgstr ""
+
+#: blocks/cart-icon/index.js:27
+msgid "Opens the side cart"
+msgstr ""
+
+#. Author of the plugin
+#: includes/class-mentalcart-admin.php:85 includes/class-mentalcart-admin.php:86 includes/class-mentalcart-admin.php:1044 mentalcart.php
+msgid "MentalCart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:183
+msgid "Settings"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:229
+msgid "Copied"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:232
+msgid "Sending..."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:233
+msgid "That did not work. Please try again."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:245 includes/class-mentalcart-admin.php:292 includes/class-mentalcart-emails.php:383
+msgid "You are not allowed to do that."
+msgstr ""
+
+#. translators: %s: plugin name(s)
+#: includes/class-mentalcart-admin.php:315
+#, php-format
+msgid "MentalCart found another side cart (%s) and is leaving it in charge for now."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:316
+msgid "Choose which one to use"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:353
+msgid "Live"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:354 includes/class-mentalcart-admin.php:1453 includes/class-mentalcart-admin.php:1454
+msgid "Preview"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:355 includes/class-mentalcart-admin.php:1187 includes/class-mentalcart-admin.php:1237 includes/class-mentalcart-admin.php:1266 includes/class-mentalcart-admin.php:1576
+msgid "Off"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:433 includes/class-mentalcart-admin.php:865
+msgid "About MentalCart Pro"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:486
+msgid "Match the side cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:489
+msgid "Click or drag to pick a colour"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:491
+msgid "Base colour"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:515 includes/class-mentalcart-admin.php:950
+msgid "Everyday Hoodie"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:515
+msgid "Size: M · Colour: Black · Qty 1"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:516 includes/class-mentalcart-admin.php:951
+msgid "Steel Water Bottle"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:516
+msgid "Size: 750 ml · Qty 2"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:519
+msgid "Gym Towel"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:520
+msgid "Shaker"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:521
+msgid "Resistance Band"
+msgstr ""
+
+#. translators: %s: shop email address
+#: includes/class-mentalcart-admin.php:527
+#, php-format
+msgid "If you need any help with your order, please contact us at %s."
+msgstr ""
+
+#. translators: %s: customer's first name
+#: includes/class-mentalcart-admin.php:528
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:537 includes/class-mentalcart-admin.php:639 includes/class-mentalcart-emails.php:315
+msgid "Confirmed"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:538 includes/class-mentalcart-emails.php:205
+msgid "Order confirmed"
+msgstr ""
+
+#. translators: %s: customer's first name
+#: includes/class-mentalcart-admin.php:540 includes/class-mentalcart-emails.php:248
+#, php-format
+msgid "Thanks for your order, %s."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:541 templates/emails/customer-processing-order.php:18
+msgid "We have it and we are getting it ready. You will get another email as soon as it is on its way."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:543 includes/class-mentalcart-admin.php:552 includes/class-mentalcart-admin.php:561 includes/class-mentalcart-emails.php:329 templates/thankyou.php:202
+msgid "View your order"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:547
+msgid "On hold"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:548 includes/class-mentalcart-emails.php:206
+msgid "Order received"
+msgstr ""
+
+#. translators: %s: customer's first name
+#: includes/class-mentalcart-admin.php:550 includes/class-mentalcart-emails.php:251
+#, php-format
+msgid "We have your order, %s."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:551 templates/emails/customer-on-hold-order.php:18
+msgid "Thanks for your order. It is on hold until we confirm your payment, and we will let you know as soon as we do."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:555 includes/class-mentalcart-admin.php:556 includes/class-mentalcart-emails.php:207
+msgid "On its way"
+msgstr ""
+
+#. translators: %s: customer's first name
+#: includes/class-mentalcart-admin.php:558 includes/class-mentalcart-emails.php:254
+#, php-format
+msgid "Your order is on its way, %s."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:559 templates/emails/customer-completed-order.php:18
+msgid "Good news: your order has left us and is on its way to you."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:565
+msgid "Invoice"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:566 includes/class-mentalcart-emails.php:209
+msgid "Your order"
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-mentalcart-admin.php:568
+#, php-format
+msgid "Details for order #%s"
+msgstr ""
+
+#. translators: %s: order date
+#: includes/class-mentalcart-admin.php:570
+#, php-format
+msgid "Here are the details of your order placed on %s:"
+msgstr ""
+
+#. translators: %s: the "please contact us" sentence
+#: includes/class-mentalcart-admin.php:572
+#, php-format
+msgid "Thanks again! %s"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:575 templates/emails/email-addresses.php:64
+msgid "Note"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:576 includes/class-mentalcart-emails.php:210
+msgid "A note about your order"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:577
+msgid "A note has been added to your order"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:578
+msgid "The following note has been added to your order:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:579
+msgid "Your parcel goes out with the courier tomorrow morning."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:580
+msgid "As a reminder, here are your order details:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:583
+msgid "Refunded"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:584 includes/class-mentalcart-admin.php:707 includes/class-mentalcart-emails.php:208
+msgid "Refund"
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-mentalcart-admin.php:586
+#, php-format
+msgid "Order refunded: %s"
+msgstr ""
+
+#. translators: %s: shop name
+#: includes/class-mentalcart-admin.php:588
+#, php-format
+msgid "Your order from %s has been refunded."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:588
+msgid "Here's a reminder of what you've ordered:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:593 includes/class-mentalcart-admin.php:594 includes/class-mentalcart-admin.php:620 includes/class-mentalcart-emails.php:211 includes/class-mentalcart-emails.php:215
+msgid "Payment failed"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:595
+msgid "Sorry, your order was unsuccessful"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:596
+msgid "Unfortunately, we couldn't complete your order due to an issue with your payment method."
+msgstr ""
+
+#. translators: %s: shop name
+#: includes/class-mentalcart-admin.php:596
+#, php-format
+msgid "If you'd like to continue with your purchase, please return to %s and try a different method of payment."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:596
+msgid "Your order details are as follows:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:600
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:601 includes/class-mentalcart-admin.php:630 includes/class-mentalcart-emails.php:212 includes/class-mentalcart-emails.php:214
+msgid "Order cancelled"
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-mentalcart-admin.php:603 includes/class-mentalcart-admin.php:632
+#, php-format
+msgid "Order cancelled: #%s"
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-mentalcart-admin.php:605
+#, php-format
+msgid "We're getting in touch to let you know that your order #%s has been cancelled."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:606
+msgid "We hope to see you again soon."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:609 includes/class-mentalcart-admin.php:610 includes/class-mentalcart-emails.php:213 includes/class-mentalcart-emails.php:259
+msgid "New order"
+msgstr ""
+
+#. translators: 1: order total, 2: customer name
+#: includes/class-mentalcart-admin.php:612 includes/class-mentalcart-emails.php:258
+#, php-format
+msgid "%1$s from %2$s"
+msgstr ""
+
+#. translators: 1: order number, 2: customer name
+#: includes/class-mentalcart-admin.php:614 templates/emails/admin-new-order.php:18
+#, php-format
+msgid "Order #%1$s from %2$s is waiting for you."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:615 includes/class-mentalcart-emails.php:329
+msgid "Open the order"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:619
+msgid "Failed order"
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-mentalcart-admin.php:622
+#, php-format
+msgid "Order failed: #%s"
+msgstr ""
+
+#. translators: 1: order number, 2: customer name
+#: includes/class-mentalcart-admin.php:624
+#, php-format
+msgid "Unfortunately, the payment for order #%1$s from %2$s has failed. The order was as follows:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:625
+msgid "We hope they'll be back soon!"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:629
+msgid "Cancelled order"
+msgstr ""
+
+#. translators: 1: order number, 2: customer name
+#: includes/class-mentalcart-admin.php:634
+#, php-format
+msgid "We're getting in touch to let you know that order #%1$s from %2$s has been cancelled."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:635
+msgid "Thanks for reading."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:639 includes/class-mentalcart-emails.php:315
+msgid "Shipped"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:639 includes/class-mentalcart-emails.php:315
+msgid "Delivered"
+msgstr ""
+
+#. translators: %d: number of emails
+#: includes/class-mentalcart-admin.php:642
+#, php-format
+msgid "%d order emails in MentalCart's design"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:644
+msgid "Previous emails"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:645
+msgid "Emails"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:652
+msgid "More emails"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:664
+msgid "To"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:666
+msgid "You, the shop"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:668
+msgid "the customer"
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-mentalcart-admin.php:671 templates/emails/email-header.php:57
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:694
+msgid "A thank-you from us"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:696
+msgid "10% off your next order, for 30 days."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:700 templates/checkout.php:51 templates/emails/email-order-details.php:31 templates/thankyou.php:104
+msgid "Order summary"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:704 includes/class-mentalcart-admin.php:991 includes/class-mentalcart-checkout.php:537 includes/class-mentalcart-drawer.php:602
+msgid "Subtotal"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:705 includes/class-mentalcart-checkout.php:548
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:709 includes/class-mentalcart-checkout.php:572
+msgid "Total"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:718
+msgid "Customer"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:728
+msgid "You might also like"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:739 templates/emails/email-footer.php:28
+msgid "Questions about your order? Just reply to this email."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:774 includes/class-mentalcart-admin.php:846 includes/class-mentalcart-admin.php:1028
+msgid "MentalCart Pro"
+msgstr ""
+
+#. translators: %s: version
+#: includes/class-mentalcart-admin.php:775
+#, php-format
+msgid "MentalCart Pro %s is on. Switch features on, set them up, and save. The previews show them straight away."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:780
+msgid "All Pro features"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:781
+msgid "Switch everything on at once, or one by one below."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:789
+msgid "Side cart and checkout"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:791 includes/class-mentalcart-admin.php:836
+msgid "Any colour"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:791
+msgid "Your brand colour from the wheel, for the side cart, checkout, thank-you page and card fields."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:792 includes/class-mentalcart-admin.php:837
+msgid "Order bump"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:792
+msgid "Offer one more product in the side cart, at a small discount, added with one tap."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:793 includes/class-mentalcart-admin.php:838
+msgid "Free delivery progress"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:793
+msgid "The checkout button fills up as the cart gets closer to free delivery, and says how much is left."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:794
+msgid "Express checkout in the side cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:794
+msgid "Apple Pay and Google Pay right under the checkout button."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:795
+msgid "EAS for EU and UK tax"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:795
+msgid "Shoppers in the EU and UK see import tax and duties on the checkout before they pay."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:800 includes/class-mentalcart-admin.php:801
+msgid "Side cart preview"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:809
+msgid "Pro features for order emails"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:810
+msgid "For order emails in MentalCart's design (the Order emails main switch on the Overview)."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:812
+msgid "Email colour"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:812
+msgid "Your own colour for the button, progress line and labels, picked the same way as for the side cart."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:813
+msgid "Products they may like"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:813
+msgid "Up to three products under the order, picked from its cross-sells."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:814
+msgid "Thank-you discount"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:814
+msgid "A personal code for the next order, made for each customer and shown in the order email."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:818 includes/class-mentalcart-admin.php:819
+msgid "Email preview"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:824 includes/class-mentalcart-admin.php:1449 includes/class-mentalcart-admin.php:1675 includes/class-mentalcart-admin.php:1744
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:836
+msgid "Your brand colour for the side cart, checkout, thank-you page and card fields."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:837
+msgid "One more product offered in the side cart, at a small discount."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:838
+msgid "The checkout button fills up as the cart gets closer to free delivery."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:839
+msgid "Apple Pay and Google Pay in the side cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:839
+msgid "Right under the checkout button, using WooCommerce Stripe."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:840
+msgid "More in your order emails"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:840
+msgid "Your own colour, products they may like and a thank-you discount code."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:847
+msgid "MentalCart is complete on its own: everything in it works without Pro. MentalCart Pro is a separate plugin, sold on mentalcart.com, that adds these:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:865
+msgid "(opens mentalcart.com in a new tab)"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:879 includes/class-mentalcart-admin.php:1025 includes/class-mentalcart-admin.php:1053 includes/class-mentalcart-admin.php:1198
+msgid "Side cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:880 includes/class-mentalcart-admin.php:1213
+msgid "Cart page"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:880 includes/class-mentalcart-admin.php:1217
+msgid "Skipped"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:881 includes/class-mentalcart-admin.php:996 includes/class-mentalcart-admin.php:1054 includes/class-mentalcart-drawer.php:617
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:882
+msgid "Thank you"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:894
+msgid "MentalCart purple"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:895 includes/class-mentalcart-admin.php:1304
+msgid "Black"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:897 includes/class-mentalcart-admin.php:1415
+msgid "Colour"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:915 includes/class-mentalcart-admin.php:1522
+msgid "Light"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:916
+msgid "Dark"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:950
+msgid "Size: M · Colour: Black"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:951
+msgid "Size: 750 ml"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:958 includes/class-mentalcart-drawer.php:267
+msgid "Your cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:972 includes/class-mentalcart-checkout.php:516 includes/class-mentalcart-drawer.php:405 includes/class-mentalcart-drawer.php:608
+msgid "Remove"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:982
+msgid "Add a Gym Towel?"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:983
+msgid "Save 10%"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:985
+msgid "Add"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:990 includes/class-mentalcart-checkout.php:526 includes/class-mentalcart-drawer.php:593
+msgid "Have a discount code?"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:992 includes/class-mentalcart-drawer.php:613
+msgid "Shipping and taxes are worked out at checkout."
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-mentalcart-admin.php:997
+#, php-format
+msgid "%s away from free delivery"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1024
+msgid "Overview"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1026
+msgid "Checkout & thank-you"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1027
+msgid "Advanced"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1058
+msgid "MentalCart settings"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1065
+msgid "Saved."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1101
+msgid "Checkout preview is on. Only shop managers see the new checkout. Open it, place a test order, then come back and go live."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1102
+msgid "The step checkout is live for everyone."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1103
+msgid "The step checkout is off. Your store's own checkout is back."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1104
+msgid "The side cart is live for everyone."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1105
+msgid "The side cart is in preview: only shop managers see it."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1106
+msgid "The side cart is off."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1107
+msgid "The cart page is skipped: shoppers go from the side cart straight to the checkout."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1108
+msgid "The cart page is back: links to it open your cart page again."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1109
+msgid "MentalCart's thank-you page is on."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1110
+msgid "Your store's own thank-you page is back."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1111
+msgid "All order emails now come in MentalCart's design."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1112
+msgid "Your own copies now come in MentalCart's design. Customers keep the current emails."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1113
+msgid "Order emails keep WooCommerce's own design."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1114
+msgid "The step checkout can go on once the red check on the Checkout tab is fixed."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1115
+msgid "MentalCart's side cart is now running. Deactivate the other side cart plugin in Plugins so they do not both answer the add to cart button."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1130
+msgid "Another side cart is active"
+msgstr ""
+
+#. translators: %s: plugin name(s)
+#: includes/class-mentalcart-admin.php:1131
+#, php-format
+msgid "You are using %s. Two side carts on one page fight over the add to cart button, so MentalCart stays off until you choose."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1136
+msgid "Use MentalCart instead"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1138
+msgid "Keep the other one"
+msgstr ""
+
+#. translators: %s: plugin name(s)
+#: includes/class-mentalcart-admin.php:1143
+#, php-format
+msgid "%s is still active. Deactivate it so only MentalCart answers the add to cart button."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1185 includes/class-mentalcart-admin.php:1266
+msgid "Everyone"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1186
+msgid "Shop managers only"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1193 includes/class-mentalcart-admin.php:1618
+msgid "Main switches"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1194
+msgid "Everything that turns MentalCart on or off, in one place. A click changes it straight away."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1199
+msgid "Try it as \"Shop managers only\" before customers see it."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1201
+msgid "No cart icon in your theme? A floating cart button shows by itself. For one in the header: this shortcode, the \"MentalCart cart icon\" block or Elementor widget, or Side cart > Cart icon > Add to a menu."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1204
+msgid "Copy"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1214
+msgid "Links to the cart page open the side cart instead."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1217
+msgid "Kept"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1222 includes/class-mentalcart-admin.php:1613
+msgid "Step checkout"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1224
+msgid "A check needs fixing before it can go on."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1224
+msgid "See the checks"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1226
+msgid "Try it as \"Shop managers only\" and place a test order first."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1234
+msgid "Thank-you page"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1235
+msgid "The order confirmation after paying, in the same design."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1237
+msgid "On"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1242
+msgid "Order emails"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1243
+msgid "WooCommerce's emails in MentalCart's design. \"Only my copies\" changes just the ones sent to you."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1245
+msgid "WooCommerce's new email editor is on. Emails made in that editor keep their own design."
+msgstr ""
+
+#. translators: %s: email address
+#: includes/class-mentalcart-admin.php:1251
+#, php-format
+msgid "Send yourself a test, from your latest order, to %s:"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1255
+msgid "Email to send"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1260
+msgid "Send test"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1263
+msgid "Your own colour, products they may like and a thank-you discount."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1266
+msgid "Only my copies"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1294
+msgid "Switch the side cart on"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1294
+msgid "It is off at the moment."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1296
+msgid "Side cart is on"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-mentalcart-admin.php:1296
+#, php-format
+msgid "First product added on %s."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1298
+msgid "Add a product to the cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1298
+msgid "Add a product on your shop and the side cart slides in. Your theme's cart icon opens it too."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1303
+msgid "Purple"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1305
+msgid "light"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1306
+msgid "dark"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1307
+msgid "from the right"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1308
+msgid "from the left"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1315
+msgid "Look picked"
+msgstr ""
+
+#. translators: 1: colour, 2: light or dark, 3: from the right or left
+#: includes/class-mentalcart-admin.php:1315
+#, php-format
+msgid "%1$s, %2$s, %3$s."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1316
+msgid "Pick a look"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1316
+msgid "Purple or black, light or dark, from the right or the left."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1320
+msgid "Step checkout switched on"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1320
+msgid "Everyone sees it."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1320
+msgid "Only shop managers see it for now."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1321
+msgid "Try the step checkout privately"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1321
+msgid "Switch it to \"Shop managers only\": only you see it until you go live."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1327
+msgid "Test order placed"
+msgstr ""
+
+#. translators: 1: order number, 2: date
+#: includes/class-mentalcart-admin.php:1327
+#, php-format
+msgid "Order #%1$s on %2$s."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1329
+msgid "Test order"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1329
+msgid "Skipped: the checkout went live first."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1331 includes/class-mentalcart-admin.php:1333
+msgid "Place a test order"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1331
+msgid "Opens your checkout with a product in the cart. Pay as a customer would."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1333
+msgid "After the step checkout is switched on privately."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1338
+msgid "Live for everyone"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1338
+msgid "Your customers get the step checkout and the thank-you page."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1339
+msgid "Go live"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1339
+msgid "Switch the step checkout to \"Everyone\"."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1362
+msgid "Your shop flow is live"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1363
+msgid "From add to cart to thank you, your shop now looks like one product."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1365
+msgid "Welcome to MentalCart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1366
+msgid "A few short steps and your whole shop flow, from add to cart to thank you, looks like one product. Each step ticks itself off when you have really done it. Click a step to go where it is done."
+msgstr ""
+
+#. translators: 1: steps done, 2: all steps
+#: includes/class-mentalcart-admin.php:1369
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+#. translators: 1: steps done, 2: all steps
+#: includes/class-mentalcart-admin.php:1371
+#, php-format
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1380
+msgid "(done)"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1391
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1411
+msgid "Look"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1412
+msgid "One look for the side cart, the checkout and the thank-you page, card fields included."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1419
+msgid "Any colour you like, from a colour wheel."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1422
+msgid "Slides in from"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1423 includes/class-mentalcart-elementor-widget.php:63
+msgid "Right"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1423 includes/class-mentalcart-elementor-widget.php:55
+msgid "Left"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1430
+msgid "Behaviour"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1432
+msgid "Open on add to cart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1432
+msgid "Slide the cart in as soon as a product is added."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1433
+msgid "Stay on the product page"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1433
+msgid "Add from the product page without reloading it."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1434
+msgid "Product images"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1434
+msgid "A small image on every line."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1435
+msgid "Chosen options"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1435
+msgid "Size, colour and other choices under the name."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1436
+msgid "Discount code field"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1436
+msgid "Let shoppers add a code in the side cart."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1471
+msgid "Desktop"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1472
+msgid "Tablet"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1473 includes/class-mentalcart-admin.php:1653
+msgid "Phone"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1480 includes/class-mentalcart-elementor-widget.php:44
+msgid "Cart icon"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1481
+msgid "Your theme's own cart icon keeps its look and opens the side cart. These settings are for MentalCart's icon: the floating button, the menu item, the block, the Elementor widget and [mentalcart_icon]."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1499
+msgid "Size"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1500
+msgid "In pixels, 14 to 48. The item count grows with it. Tablet is up to 1024 px wide, phone up to 767 px."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1516
+msgid "Line thickness"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1521
+msgid "Thin"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1523
+msgid "Regular"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1524
+msgid "Bold"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1525
+msgid "Heavy"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1534
+msgid "Background"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1535
+msgid "\"Icon only\" has no circle, border or background."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1541
+msgid "Icon only"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1542
+msgid "Soft circle"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1543
+msgid "Outline"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1544
+msgid "Solid"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1553
+msgid "Corners"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1554
+msgid "The shape of the circle, outline or solid background."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1560
+msgid "Round"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1561
+msgid "Rounded"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1562
+msgid "Slightly rounded"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1563
+msgid "Square"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1572
+msgid "Floating button"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1573
+msgid "\"Automatic\" shows a round cart button in the corner only on pages where shoppers can't see a cart icon, for example a header without one, or on phones when the theme hides it."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1576
+msgid "Automatic"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1576 includes/class-mentalcart-admin.php:1663
+msgid "Always"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1577
+msgid "Bottom right"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1577
+msgid "Bottom left"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1583
+msgid "Add to a menu"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1584
+msgid "Puts the icon at the end of a theme menu. For block themes use the \"MentalCart cart icon\" block, for Elementor the \"MentalCart cart icon\" widget."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1587
+msgid "Don't add"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1614
+msgid "Your checkout in three short steps: details, delivery and payment, with the order summary always in view. It uses your checkout page at the same address and works with your payment methods as they are. Switch it off at any time and your own checkout is back at once."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1617
+msgid "Switch it on, off or to shop managers only in the main switches."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1622
+msgid "Open the checkout"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1628
+msgid "Checks"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1644
+msgid "Checkout fields"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1645
+msgid "Fewer fields, faster checkout. These are always asked: first and last name, country, street address, town or city, postcode and email. Switch on anything else your store needs."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1647
+msgid "Company name"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1647
+msgid "For stores that sell to businesses."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1648
+msgid "Second address line"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1648
+msgid "Apartment, suite, unit and similar."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1649
+msgid "Order notes"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1649
+msgid "A free text box for delivery instructions."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1654
+msgid "Couriers often need one for delivery."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1656
+msgid "Required"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1656
+msgid "Optional"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1656
+msgid "Hidden"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1660
+msgid "County / state"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1661
+msgid "\"Only where needed\" shows it for countries such as the US, Canada and Australia, and hides it for the UK and most of Europe."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1663
+msgid "Only where needed"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1667
+msgid "Terms and conditions"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1668
+msgid "A short line under the button, or a tick box to tick. Some countries expect the tick box. Needs a terms page set in WooCommerce > Settings > Advanced."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1670
+msgid "Line under button"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1670
+msgid "Tick box"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1690
+msgid "Tested themes"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1691
+msgid "The side cart, step checkout and thank-you page have been through every step with these themes, child themes included. Other themes usually work too; try the checkout privately first."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1701
+msgid "Your theme"
+msgstr ""
+
+#. translators: %s: theme name
+#: includes/class-mentalcart-admin.php:1710
+#, php-format
+msgid "Your theme, %s, is not on the list yet."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1717
+msgid "For support"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1718
+msgid "If you ask for help, copying these details saves a round of questions."
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1733
+msgid "Copy details"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1741
+msgid "When you remove MentalCart"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1742
+msgid "Delete settings"
+msgstr ""
+
+#: includes/class-mentalcart-admin.php:1742
+msgid "Remove MentalCart's settings when the plugin is deleted. Your products, orders and pages are never touched."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:50
+msgid "The cart is not available right now."
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-mentalcart-ajax.php:141
+#, php-format
+msgid "%s removed."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:141
+msgid "Item removed."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:176
+msgid "That option could not be found."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:179
+msgid "Sorry, that option is out of stock."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:187
+msgid "Please choose every option first."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:216
+msgid "That option could not be added."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:248
+msgid "That item could not be put back."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:279
+msgid "Please choose a product first."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:289
+msgid "That could not be added to your cart."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:313
+msgid "Please enter a discount code."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:319
+msgid "Discount code removed."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:326
+msgid "Discount code applied."
+msgstr ""
+
+#: includes/class-mentalcart-ajax.php:326
+msgid "That discount code is not valid."
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:182 includes/class-mentalcart-checkout.php:612
+msgid "Free"
+msgstr ""
+
+#. translators: %s: order total
+#: includes/class-mentalcart-checkout.php:202
+#, php-format
+msgid "Place order %s"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:408
+msgid "Continue"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:409
+msgid "Continue to delivery"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:409
+msgid "Continue to address"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:410
+msgid "Continue to payment"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:411
+msgid "Back"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:412
+msgid "Please fill in the highlighted fields."
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:413
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:414 templates/checkout.php:33
+msgid "Delivery"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:415
+msgid "We will also use this address for your invoice."
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:415
+msgid "For your receipt and invoice."
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:416 templates/checkout.php:33 templates/checkout.php:34 templates/emails/email-addresses.php:52 templates/thankyou.php:189
+msgid "Payment"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:417 includes/class-mentalcart-checkout.php:422 templates/emails/email-addresses.php:33 templates/emails/email-addresses.php:42 templates/thankyou.php:173
+msgid "Delivery address"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:417 includes/class-mentalcart-checkout.php:419 includes/class-mentalcart-checkout.php:422 templates/emails/email-addresses.php:33 templates/emails/email-addresses.php:45 templates/thankyou.php:183
+msgid "Billing address"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:418 templates/emails/email-addresses.php:56 templates/thankyou.php:168
+msgid "Contact"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:420
+msgid "or pay another way"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:421
+msgid "Delivery information"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:421
+msgid "Your details"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:423 includes/class-mentalcart-drawer.php:518
+msgid "Change"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:424
+msgid "That code could not be checked. Please try again."
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-mentalcart-checkout.php:507 includes/class-mentalcart-drawer.php:392
+#, php-format
+msgid "One less %s"
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-mentalcart-checkout.php:509 includes/class-mentalcart-drawer.php:396
+#, php-format
+msgid "One more %s"
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-mentalcart-checkout.php:516 includes/class-mentalcart-drawer.php:403
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:528 includes/class-mentalcart-checkout.php:529 includes/class-mentalcart-drawer.php:596 includes/class-mentalcart-drawer.php:597
+msgid "Discount code"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:530 includes/class-mentalcart-drawer.php:598
+msgid "Apply"
+msgstr ""
+
+#. translators: %s: coupon code
+#: includes/class-mentalcart-checkout.php:541 includes/class-mentalcart-drawer.php:607
+#, php-format
+msgid "Discount (%s)"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:609
+msgid "Next step"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:624
+msgid "Secure checkout"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:636
+msgid "Store policies"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:665
+msgid "Privacy policy"
+msgstr ""
+
+#: includes/class-mentalcart-checkout.php:669
+msgid "Terms"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:147
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:148
+msgid "Undo"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:149
+msgid "Change options"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:150
+msgid "Update"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:151
+msgid "Close"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:152
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:153
+msgid "Not available in this combination."
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:154
+msgid "This is what is in your cart."
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:270
+msgid "Close cart"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:333
+msgid "Your cart is empty"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:334
+msgid "Add something you like and it will show up here."
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:335
+msgid "Start shopping"
+msgstr ""
+
+#. translators: %d: quantity
+#: includes/class-mentalcart-drawer.php:389
+#, php-format
+msgid "Qty %d"
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-mentalcart-drawer.php:517
+#, php-format
+msgid "Change options for %s"
+msgstr ""
+
+#. translators: %d: number in stock
+#: includes/class-mentalcart-drawer.php:532
+#, php-format
+msgid "Only %d left in stock."
+msgid_plural "Only %d left in stock."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: purchase limit
+#: includes/class-mentalcart-drawer.php:535
+#, php-format
+msgid "You can buy up to %d of these."
+msgid_plural "You can buy up to %d of these."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: coupon code
+#: includes/class-mentalcart-drawer.php:608
+#, php-format
+msgid "Remove discount code %s"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:614
+msgid "Taxes are worked out at checkout."
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:690
+msgid "Cart"
+msgstr ""
+
+#: includes/class-mentalcart-drawer.php:704
+msgid "Open cart"
+msgstr ""
+
+#: includes/class-mentalcart-elementor-widget.php:25
+msgid "MentalCart cart icon"
+msgstr ""
+
+#: includes/class-mentalcart-elementor-widget.php:51
+msgid "Alignment"
+msgstr ""
+
+#: includes/class-mentalcart-elementor-widget.php:59
+msgid "Center"
+msgstr ""
+
+#: includes/class-mentalcart-elementor-widget.php:77
+msgid "Size, line thickness and background are set once for every cart icon in MentalCart > Side cart > Cart icon."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:248
+msgid "Thanks for your order."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:251
+msgid "We have your order."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:254
+msgid "Your order is on its way."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:388
+msgid "Choose an email to send."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:394
+msgid "There are no orders yet. Place a test order first, then send the test."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:407
+msgid "That email could not be sent."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:450
+msgid "WordPress could not send the email. Check that your site can send email."
+msgstr ""
+
+#. translators: 1: order number, 2: email address
+#: includes/class-mentalcart-emails.php:454
+#, php-format
+msgid "Sent, using order #%1$s, to %2$s."
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:464
+msgid "Order confirmed (customer)"
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:465
+msgid "Order shipped (customer)"
+msgstr ""
+
+#: includes/class-mentalcart-emails.php:466
+msgid "New order (your copy)"
+msgstr ""
+
+#. translators: %s: link to the terms and conditions
+#: includes/class-mentalcart-fields.php:157
+#, php-format
+msgid "By placing your order, you agree to our %s."
+msgstr ""
+
+#: includes/class-mentalcart-fields.php:158
+msgid "terms and conditions"
+msgstr ""
+
+#: includes/class-mentalcart-status.php:113 includes/class-mentalcart-status.php:115
+msgid "Checkout page"
+msgstr ""
+
+#. translators: %s: page address
+#: includes/class-mentalcart-status.php:113
+#, php-format
+msgid "MentalCart will use your checkout page at %s."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:115
+msgid "WooCommerce has no published checkout page. Set one in WooCommerce > Settings > Advanced."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:128 includes/class-mentalcart-status.php:130
+msgid "Payment methods"
+msgstr ""
+
+#. translators: %s: payment method names
+#: includes/class-mentalcart-status.php:128
+#, php-format
+msgid "Switched on: %s. Each one shows its own fields and buttons on the payment step."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:130
+msgid "No payment method is switched on. Turn one on in WooCommerce > Settings > Payments."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:136 includes/class-mentalcart-status.php:138
+msgid "Other checkout plugins"
+msgstr ""
+
+#. translators: %s: plugin names
+#: includes/class-mentalcart-status.php:136
+#, php-format
+msgid "%s also changes the checkout. Deactivate it before going live, or the two will fight over the page."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:138
+msgid "No other plugin is taking over the checkout."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:145 includes/class-mentalcart-status.php:147
+msgid "Theme"
+msgstr ""
+
+#. translators: %s: theme name
+#: includes/class-mentalcart-status.php:145
+#, php-format
+msgid "%s is tested with MentalCart: side cart, step checkout and thank-you page."
+msgstr ""
+
+#. translators: %s: theme name
+#: includes/class-mentalcart-status.php:147
+#, php-format
+msgid "%s has not been tested with MentalCart yet. Most themes work; try the checkout privately first, and tell us if anything looks out of place."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:153 includes/class-mentalcart-status.php:155
+msgid "Page caching"
+msgstr ""
+
+#. translators: %s: plugin names
+#: includes/class-mentalcart-status.php:153
+#, php-format
+msgid "%s is active. It normally leaves the checkout out of its cache by itself; check its settings to be sure, because a cached checkout can show one shopper another shopper's details."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:155
+msgid "No caching plugin found."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:160 includes/class-mentalcart-status.php:162
+msgid "Secure connection"
+msgstr ""
+
+#: includes/class-mentalcart-status.php:160
+msgid "The checkout opens over https."
+msgstr ""
+
+#: includes/class-mentalcart-status.php:162
+msgid "The checkout does not use https. Most payment methods need it; ask your host to switch on SSL."
+msgstr ""
+
+#: mentalcart.php:68
+msgid "MentalCart needs WooCommerce. Install and activate WooCommerce, and the side cart switches on by itself."
+msgstr ""
+
+#: templates/checkout.php:33 templates/checkout.php:34
+msgid "Details"
+msgstr ""
+
+#: templates/checkout.php:58
+msgid "Show order"
+msgstr ""
+
+#: templates/checkout.php:59
+msgid "Hide order"
+msgstr ""
+
+#: templates/checkout.php:67
+msgid "To change your order, go back to step 1."
+msgstr ""
+
+#: templates/checkout.php:73
+msgid "Checkout steps"
+msgstr ""
+
+#: templates/emails/admin-new-order.php:18
+msgid "a guest"
+msgstr ""
+
+#: templates/emails/email-addresses.php:34
+msgid "N/A"
+msgstr ""
+
+#. translators: 1: quantity ordered, 2: quantity after refund
+#: templates/emails/email-order-details.php:82
+#, php-format
+msgid "Qty <del>%1$s</del> %2$s"
+msgstr ""
+
+#. translators: %s: quantity
+#: templates/emails/email-order-details.php:85
+#, php-format
+msgid "Qty %s"
+msgstr ""
+
+#: templates/thankyou.php:23
+msgid "Thank you. Your order has been received."
+msgstr ""
+
+#: templates/thankyou.php:47
+msgid "Your payment did not go through"
+msgstr ""
+
+#: templates/thankyou.php:48
+msgid "Your bank or card provider declined the payment, so nothing was charged. You can try again with the same or a different payment method."
+msgstr ""
+
+#: templates/thankyou.php:50
+msgid "Try paying again"
+msgstr ""
+
+#: templates/thankyou.php:52
+msgid "My account"
+msgstr ""
+
+#. translators: %s: customer first name
+#: templates/thankyou.php:67
+#, php-format
+msgid "Thank you, %s!"
+msgstr ""
+
+#: templates/thankyou.php:68
+msgid "Thank you!"
+msgstr ""
+
+#. translators: %s: order number
+#: templates/thankyou.php:76
+#, php-format
+msgid "Your order #%s is confirmed."
+msgstr ""
+
+#. translators: %s: order number
+#: templates/thankyou.php:79
+#, php-format
+msgid "We have received your order #%s. It is confirmed as soon as your payment arrives."
+msgstr ""
+
+#. translators: %s: email address
+#: templates/thankyou.php:84
+#, php-format
+msgid "A confirmation is on its way to %s."
+msgstr ""
+
+#: templates/thankyou.php:154
+msgid "Your downloads"
+msgstr ""
+
+#: templates/thankyou.php:159
+msgid "Download"
+msgstr ""
+
+#: templates/thankyou.php:177
+msgid "Delivery method"
+msgstr ""
+
+#: templates/thankyou.php:196
+msgid "We will email you as soon as your order is on its way."
+msgstr ""
+
+#: templates/thankyou.php:200
+msgid "Continue shopping"
+msgstr ""
+
+#. Plugin Name of the plugin
+#: mentalcart.php
+msgid "MentalCart - Side Cart & Checkout for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: mentalcart.php
+msgid "https://mentalcart.com/"
+msgstr ""
+
+#. Description of the plugin
+#: mentalcart.php
+msgid "A slide-out side cart, a clean step checkout and a matching thank-you page for WooCommerce. Works with any theme and any payment gateway."
+msgstr ""
+
+#. Author URI of the plugin
+#: mentalcart.php
+msgid "https://mentalcart.com/about/"
+msgstr ""
